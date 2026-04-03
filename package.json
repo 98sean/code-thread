@@ -1,0 +1,79 @@
+{
+  "name": "code-threads",
+  "displayName": "Code Threads",
+  "description": "Inline Q&A threads for your codebase",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Code Threads",
+      "properties": {
+        "codeThreads.author": {
+          "type": "string",
+          "default": "",
+          "description": "Your display name for thread comments. Defaults to OS username."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "codeThreads.newThread",
+        "title": "New Code Thread",
+        "category": "Code Threads"
+      },
+      {
+        "command": "codeThreads.openSidebar",
+        "title": "Open Threads Panel",
+        "category": "Code Threads"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codeThreads.newThread",
+          "when": "editorHasSelection",
+          "group": "codeThreads@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "codeThreads.newThread",
+        "key": "ctrl+shift+/",
+        "mac": "cmd+shift+/",
+        "when": "editorHasSelection"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeThreads",
+          "title": "Code Threads",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeThreads": [
+        {
+          "type": "webview",
+          "id": "codeThreads.sidebar",
+          "name": "Threads"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
